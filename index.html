@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرجعية الوحي - منصة تعليمية تفاعلية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5f2d;
+            --secondary: #97bc62;
+            --accent: #ffd700;
+            --bg: #f9f7f1;
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+            
+            /* Color scheme for objectives */
+            --taazeem: #FF5582;
+            --tasleem: #4CAF50;
+            --tahkeem: #FF9800;
+            --taqdeem: #3F51B5;
+            --istighna: #9C27B0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .quran-font {
+            font-family: 'KFGQPC HAFS Uthmanic Script', 'Amiri', serif;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a3d1a);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg);
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            border-right: 4px solid var(--accent);
+            padding-right: 1rem;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .verse-card {
+            border-right: 5px solid var(--accent);
+        }
+
+        .hadith-card {
+            border-right: 5px solid var(--primary);
+        }
+
+        .quran-verse {
+            background: linear-gradient(135deg, #f5f9f5, #e8f5e9);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 1.4rem;
+            line-height: 2.2;
+            text-align: center;
+            border: 2px solid var(--secondary);
+        }
+
+        .reference {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Objectives Badges */
+        .objective {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.3rem;
+            color: white;
+        }
+
+        .obj-taazeem { background: var(--taazeem); }
+        .obj-tasleem { background: var(--tasleem); }
+        .obj-tahkeem { background: var(--tahkeem); }
+        .obj-taqdeem { background: var(--taqdeem); }
+        .obj-istighna { background: var(--istighna); }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            transition: transform 0.3s;
+        }
+
+        .objective-card:hover {
+            transform: scale(1.05);
+        }
+
+        .objective-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Interactive Elements */
+        .expandable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .expandable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .expandable.expanded .expandable-content {
+            max-height: 2000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .expandable.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .question {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .question h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f0f7f0;
+        }
+
+        .option.correct {
+            background: #c8e6c9;
+            border-color: var(--tasleem);
+        }
+
+        .option.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-right: 55%;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 55%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 50%;
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -32px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -32px;
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border: 2px solid;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .filter-btn.active {
+            color: white;
+        }
+
+        .filter-btn[data-filter="all"] { border-color: var(--text); }
+        .filter-btn[data-filter="taazeem"] { border-color: var(--taazeem); color: var(--taazeem); }
+        .filter-btn[data-filter="tasleem"] { border-color: var(--tasleem); color: var(--tasleem); }
+        .filter-btn[data-filter="tahkeem"] { border-color: var(--tahkeem); color: var(--tahkeem); }
+        .filter-btn[data-filter="taqdeem"] { border-color: var(--taqdeem); color: var(--taqdeem); }
+        .filter-btn[data-filter="istighna"] { border-color: var(--istighna); color: var(--istighna); }
+
+        .filter-btn.active[data-filter="all"] { background: var(--text); }
+        .filter-btn.active[data-filter="taazeem"] { background: var(--taazeem); }
+        .filter-btn.active[data-filter="tasleem"] { background: var(--tasleem); }
+        .filter-btn.active[data-filter="tahkeem"] { background: var(--tahkeem); }
+        .filter-btn.active[data-filter="taqdeem"] { background: var(--taqdeem); }
+        .filter-btn.active[data-filter="istighna"] { background: var(--istighna); }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            
+            .timeline::before { right: 20px; }
+            .timeline-item { width: calc(100% - 60px); margin-right: 0 !important; margin-left: 0 !important; }
+            .timeline-item::before { right: -40px !important; left: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>باب في مرجعية الوحي</h1>
+        <p class="subtitle">شموليته ومركزية التسليم لله ولرسوله ﷺ</p>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('intro')">المقدمة</button>
+            <button class="nav-btn" onclick="showSection('objectives')">المقاصد</button>
+            <button class="nav-btn" onclick="showSection('verses')">الآيات</button>
+            <button class="nav-btn" onclick="showSection('hadiths')">الأحاديث</button>
+            <button class="nav-btn" onclick="showSection('quiz')">الاختبار</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="intro" class="section active">
+            <h2>المقدمة</h2>
+            
+            <div class="card">
+                <h3>محاور الباب</h3>
+                <div class="grid">
+                    <div class="objective-card">
+                        <div class="objective-icon" style="background: var(--primary);">📖</div>
+                        <h4>بيان مرجعية الوحي</h4>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon" style="background: var(--secondary);">🌍</div>
+                        <h4>شمولية مرجعية الوحي</h4>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon" style="background: var(--accent); color: var(--text);">❤️</div>
+                        <h4>أهمية التسليم لله ولرسوله</h4>
+                    </div>
+                    <div class="objective-card">
+                        <div class="objective-icon" style="background: #e74c3c;">⚖️</div>
+                        <h4>مركزية التسليم في الشريعة</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>لماذا نتحدث عن مرجعية الوحي؟</h3>
+                <p>الوحي أساسيٌّ في أمتنا لأنه الطريقة الوحيدة لنُسلّم ونستسلم لله وأوامره؛ لأنّ الوحي هو الناقل لأوامر الله ﷻ. فيجب الاتصال بمرجعية الوحي وتحكيمه والتسليم له وتعظيمه.</p>
+                <p style="margin-top: 1rem; background: #fff3cd; padding: 1rem; border-radius: 8px; border-right: 4px solid var(--accent);">
+                    <strong>تنبيه:</strong> ولا يكفي أن يكون كتاب الله وسُنّة نبيه ﷺ أمرًا جانبيًا في حياة المُسلم، بل يجب الاتصال الدائم بهما.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>أهم الثمرات</h3>
+                <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #f5f9f5, #e8f5e9); border-radius: 8px;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🌟</div>
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">الهداية</h4>
+                    <p>أعظم الثمرات التي يمكن للمسلم أن يحققها هي أن يعيش على نور من الله ﷻ؛ فيتحرك المؤمن على علم بما يُحبّه الله ويُريده، وعلى منهج الأنبياء وهديهم.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives Section -->
+        <section id="objectives" class="section">
+            <h2>المقاصد والأهداف</h2>
+            
+            <div class="grid">
+                <div class="objective-card">
+                    <div class="objective-icon" style="background: var(--taazeem);">👑</div>
+                    <h3>التعظيم</h3>
+                    <p>تعظيم كتاب الله وسنة رسوله ﷺ وإعطائهما حقهما من التقدير</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon" style="background: var(--tasleem);">🤲</div>
+                    <h3>التسليم</h3>
+                    <p>الاستسلام التام لأحكام الوحي دون اعتراض أو تذمر</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon" style="background: var(--tahkeem);">⚖️</div>
+                    <h3>التحكيم</h3>
+                    <p>تحكيم الوحي في جميع النزاعات والأمور</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon" style="background: var(--taqdeem);">📊</div>
+                    <h3>التقديم</h3>
+                    <p>تقديم مرجعية الوحي على جميع المراجع الأخرى</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon" style="background: var(--istighna);">💎</div>
+                    <h3>الاستغناء والاستبشار</h3>
+                    <p>الاستغناء بالوحي عن ما سواه والبشارة بما فيه</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verses Section -->
+        <section id="verses" class="section">
+            <h2>الآيات الشريفة</h2>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all" onclick="filterContent('all')">الكل</button>
+                <button class="filter-btn" data-filter="taazeem" onclick="filterContent('taazeem')">التعظيم</button>
+                <button class="filter-btn" data-filter="tasleem" onclick="filterContent('tasleem')">التسليم</button>
+                <button class="filter-btn" data-filter="tahkeem" onclick="filterContent('tahkeem')">التحكيم</button>
+                <button class="filter-btn" data-filter="taqdeem" onclick="filterContent('taqdeem')">التقديم</button>
+                <button class="filter-btn" data-filter="istighna" onclick="filterContent('istighna')">الاستغناء</button>
+            </div>
+
+            <div id="verses-container">
+                <!-- Verse 1 -->
+                <div class="card verse-card" data-objectives="tahkeem taqdeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الأولى: سورة النساء - الآية 59</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُوا ٱللَّهَ وَأَطِيعُوا ٱلرَّسُولَ وَأُو۟لِى ٱلْأَمْرِ مِنكُمْ ۖ فَإِن تَنَـٰزَعْتُمْ فِى شَىْءٍ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمْ تُؤْمِنُونَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا
+                            </div>
+                            <span class="reference">النساء: 59</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                                <span class="objective obj-taqdeem">التقديم</span>
+                            </div>
+
+                            <h4>الفوائد والاستنباطات:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>توجيه الآية لمقصد التحكيم للوحي بشكل أساسي، وتشير إلى التقديم أيضًا لكن بدرجة أقل</li>
+                                <li>تبيين أن مرجعية الوحي هي قبل مرجعية أولي الأمر (سواء العُلماء أو الحُكّام)</li>
+                                <li>عند النزاع يجب العودة للوحي</li>
+                                <li>رُبط الرجوع للوحي بالإيمان بالله واليوم الآخر</li>
+                                <li>المقصود بالرجوع إلى الله: كتابه، والرسول: شخصه في حياته وسنته بعد وفاته</li>
+                                <li>استنبط العلماء حُجّية الإجماع من هذه الآية</li>
+                                <li>بيان العاقبة الحسنة لمن يُسلم للوحي</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 2 -->
+                <div class="card verse-card" data-objectives="taazeem istighna">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الثانية: سورة الإسراء - الآيات 9-10</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                إِنَّ هَـٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمْ أَجْرًا كَبِيرًا ﴿9﴾ وَأَنَّ ٱلَّذِينَ لَا يُؤْمِنُونَ بِٱلْءَاخِرَةِ أَعْتَدْنَا لَهُمْ عَذَابًا أَلِيمًا ﴿10﴾
+                            </div>
+                            <span class="reference">الإسراء: 9-10</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                                <span class="objective obj-istighna">الاستغناء</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>بيان صفات عظمة هذا الكتاب (يهدي ويُبشر)</li>
+                                <li>القرآن يهدي للتي هي أقوم؛ فيُغني عن ما سواه</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 3 -->
+                <div class="card verse-card" data-objectives="taazeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الثالثة: سورة فصلت - الآيات 41-42</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                وَإِنَّهُۥ لَكِتَـٰبٌ عَزِيزٌ ﴿41﴾ لَّا يَأْتِيهِ ٱلْبَـٰطِلُ مِنۢ بَيْنِ يَدَيْهِ وَلَا مِنْ خَلْفِهِۦ ۖ تَنزِيلٌ مِّنْ حَكِيمٍ حَمِيدٍ ﴿42﴾
+                            </div>
+                            <span class="reference">فصلت: 41-42</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                            </div>
+
+                            <h4>أوجه عزة القرآن:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>لا يمكن الإتيان بمثله</li>
+                                <li>أعلى من أن يُشوّه أو يُحرف</li>
+                                <li>ليس فيه اختلاف</li>
+                                <li>يغلِب ولا يُغلب في حُججه</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 4 -->
+                <div class="card verse-card" data-objectives="taazeem tahkeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الرابعة: سورة الرعد - الآية 37</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                وَكَذَٰلِكَ أَنزَلْنَـٰهُ حُكْمًا عَرَبِيًّا ۚ وَلَئِنِ ٱتَّبَعْتَ أَهْوَآءَهُم بَعْدَ مَا جَآءَكَ مِنَ ٱلْعِلْمِ مَا لَكَ مِنَ ٱللَّهِ مِن وَلِىٍّ وَلَا وَاقٍ
+                            </div>
+                            <span class="reference">الرعد: 37</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>تعظيم القرآن بذكر بعض صفاته</li>
+                                <li>معنى حُكم: الحِكمة، والإحكام والإتقان، والحاكمية</li>
+                                <li>بيان أن ما يُضاد الحق (العلم) هو الهوى</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 5 -->
+                <div class="card verse-card" data-objectives="tahkeem tasleem taqdeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الخامسة: سورة المائدة - الآية 44</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                وَمَن لَّمْ يَحْكُم بِمَآ أَنزَلَ ٱللَّهُ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْكَـٰفِرُونَ
+                            </div>
+                            <span class="reference">المائدة: 44</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                                <span class="objective obj-tasleem">التسليم</span>
+                                <span class="objective obj-taqdeem">التقديم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>تُظهر مفصليّة الوحي في ربطها بين الكفر ورفض الحكم بالوحي</li>
+                                <li>تختلف عن الآيات السابقة التي عظمت الوحي لذاته</li>
+                                <li>من أعظم مصائب الأمّة أن تُمنع عن الحكم وفق ما أنزل الله</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 6 -->
+                <div class="card verse-card" data-objectives="tasleem tahkeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية السادسة: سورة النساء - الآية 65</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                فَلَا وَرَبِّكَ لَا يُؤْمِنُونَ حَتَّىٰ يُحَكِّمُوكَ فِيمَا شَجَرَ بَيْنَهُمْ ثُمَّ لَا يَجِدُوا۟ فِىٓ أَنفُسِهِمْ حَرَجًا مِّمَّا قَضَيْتَ وَيُسَلِّمُوا۟ تَسْلِيمًا
+                            </div>
+                            <span class="reference">النساء: 65</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-tasleem">التسليم</span>
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>أوضح آية في مقصد التسليم للوحي وخاصة السّنة النبوية</li>
+                                <li>تربط بين الإيمان وتحكيم الوحي</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 7 -->
+                <div class="card verse-card" data-objectives="tahkeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية السابعة: سورة الأحزاب - الآية 36</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                وَمَا كَانَ لِمُؤْمِنٍۢ وَلَا مُؤْمِنَةٍ إِذَا قَضَى ٱللَّهُ وَرَسُولُهُۥٓ أَمْرًا أَن يَكُونَ لَهُمُ ٱلْخِيَرَةُ مِن أَمْرِهِمْ ۗ وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ فَقَدْ ضَلَّ ضَلَـٰلًۢا مُّبِينًا
+                            </div>
+                            <span class="reference">الأحزاب: 36</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>شاملة لكل ما يقضيه الله ورسوله</li>
+                                <li>مقصد التحكيم</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verse 8 -->
+                <div class="card verse-card" data-objectives="taqdeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الآية الثامنة: سورة الحجرات - الآية 1</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="quran-verse quran-font">
+                                يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُقَدِّمُوا۟ بَيْنَ يَدِى ٱللَّهِ وَرَسُولِهِۦ
+                            </div>
+                            <span class="reference">الحجرات: 1</span>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taqdeem">التقديم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>آية مهمة تفيد تقديم مرجعية الوحي على غيره</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hadiths Section -->
+        <section id="hadiths" class="section">
+            <h2>الأحاديث النبوية والآثار</h2>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all" onclick="filterContent('all')">الكل</button>
+                <button class="filter-btn" data-filter="taazeem" onclick="filterContent('taazeem')">التعظيم</button>
+                <button class="filter-btn" data-filter="tasleem" onclick="filterContent('tasleem')">التسليم</button>
+                <button class="filter-btn" data-filter="tahkeem" onclick="filterContent('tahkeem')">التحكيم</button>
+                <button class="filter-btn" data-filter="taqdeem" onclick="filterContent('taqdeem')">التقديم</button>
+                <button class="filter-btn" data-filter="istighna" onclick="filterContent('istighna')">الاستغناء</button>
+            </div>
+
+            <div id="hadiths-container">
+                <!-- Hadith 1 -->
+                <div class="card hadith-card" data-objectives="taazeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الحديث الأول: حبل الله</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.2rem; line-height: 2;">عن زيد بن أرقم رضي الله عنه أن النبي ﷺ قال عن القرآن: "كتاب الله؛ هو حبل الله، من اتبعه كان على الهدى، ومن تركه كان على الضلالة"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>معنى (حبل الله): عهد الله</li>
+                                <li>استشعار الصحابة لعظمة الكلام في الوحي</li>
+                                <li>كان حديث الرسول ﷺ مختصرًا واضحًا؛ مما سهّل حفظ السنة ونقلها</li>
+                                <li>يظهر الثمرة الهامة لاتباع الوحي وهي الهداية</li>
+                            </ul>
+
+                            <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--accent);">
+                                <strong>ملاحظة هامة:</strong> في صحيح مسلم أن النبي ﷺ خطب في غدير خم وقال: "إني تارك فيكم ثقلين أولهما كتاب الله... وأهل بيتي، أذكركم الله في أهل بيتي". وهذه هي الرواية الثابتة. أما الرواية الأخرى التي فيها مساواة بين كتاب الله وأهل البيت فهي ضعيفة.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith 2 -->
+                <div class="card hadith-card" data-objectives="tahkeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الحديث الثاني: نبوءة منكري السنة</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.2rem; line-height: 2;">عن أبي رافع رضي الله عنه، عن النبي ﷺ قال: "لا أُلْفِيَنَّ أحدَكُمْ متكئًا على أريكتِهِ يأتيهِ أمرٌ مما أمرتُ بهِ أو نهيتُ عنهُ فيقولُ: لا أدرِي. ما وجدنَا في كتابِ اللهِ اتبعناهُ"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-tahkeem">التحكيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>نبوءة دقيقة بظهور منكري السنة</li>
+                                <li>الاتكاء على الأريكة: إشارة لأصحاب الرفاهية وعدم طلب العلم</li>
+                                <li>تحذير النبي ﷺ أمته من الفتن المستقبلية</li>
+                                <li>من شفقة النبي ﷺ ورحمة رب العالمين</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith 3 -->
+                <div class="card hadith-card" data-objectives="taazeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الحديث الثالث: طاعة الرسول طاعة لله</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.2rem; line-height: 2;">عن أبي هريرة رضي الله عنه، عن النبي ﷺ قال: "مَن أطاعَنِي فقد أطاعَ اللهَ، ومَن عصانِي فقد عصى اللهَ"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>مقصد التعظيم للسنة النبوية</li>
+                                <li>طاعة الرسول ﷺ إنما هي طاعة لله ﷻ</li>
+                                <li>الرد على من يدّعون أن في طاعة الرسول شركًا بالله</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith 4 -->
+                <div class="card hadith-card" data-objectives="taqdeem istighna">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الحديث الرابع: خير الحديث</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.2rem; line-height: 2;">عن جابر رضي الله عنه، أن النبي ﷺ كان إذا خطب يقول: "فإنَّ خَيْرَ الحَديثِ كِتَابُ اللهِ، وَخَيْرُ الهُدَى هُدَى مُحَمَّدٍ، وَشَرُّ الأُمُورِ مُحْدَثَاتُهَا، وَكُلُّ بدْعَةٍ ضَلَالَةٌ"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taqdeem">التقديم</span>
+                                <span class="objective obj-istighna">الاستغناء</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>تقديم الوحي واستغناء به عن ما سواه</li>
+                                <li>هذا الحديث في صحيح مسلم عن طريق جعفر بن محمد الباقر</li>
+                                <li>أهل البيت يروون أحاديث فيها تقديم وتعظيم لكتاب الله وسنة الرسول</li>
+                                <li>يدل على أنهم يروون عن الصحابة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hadith 5 -->
+                <div class="card hadith-card" data-objectives="taazeem tasleem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الحديث الخامس: سمعنا وأطعنا</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.1rem; line-height: 2;">عن أبي هريرة رضي الله عنه قال: لما نزلت ﴿لِّلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ...﴾ اشتد ذلك على أصحاب رسول الله ﷺ، فأتوه وقالوا: كُلِّفْنَا مِنَ الأعمالِ ما نُطيقُ... وقد أُنزِلَتْ عَلَيْكَ هذِه الآيَةُ ولا نُطِيقُها...</p>
+                                <p style="margin-top: 1rem;">قال ﷺ: "أتُرِيدُونَ أنْ تَقُولوا كما قالَ أهْلُ الكِتابَيْنِ مِن قَبْلِكُمْ سَمِعْنا وعَصَيْنا? بَلْ قُولوا: سَمِعْنا وأَطَعْنا غُفْرانَكَ رَبَّنا وإلَيْكَ المَصِيرُ"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                                <span class="objective obj-tasleem">التسليم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>حساسية الصحابة في تلقي آيات الله</li>
+                                <li>عندما صعب عليهم تطبيق ما فيها جاؤوا إلى الرسول يسألونه</li>
+                                <li>عندما أمرهم بالتسليم باشروا بالتسليم فورًا</li>
+                                <li>ما لم يطيقوه هو فقط ما يقع في قلوبهم</li>
+                                <li>عدم التسليم لمرجعية الوحي مذموم وفيه تشبه بأهل الكتاب</li>
+                                <li>قد يُشرّع الله بعض الأحكام لاختبار التسليم</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Athar 6 -->
+                <div class="card hadith-card" data-objectives="taazeem">
+                    <div class="expandable" onclick="toggleExpand(this)">
+                        <div class="expandable-header">
+                            <h3>الأثر السادس: أبو بكر وفاطمة</h3>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <div style="background: #f5f9f5; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-right: 4px solid var(--primary);">
+                                <p style="font-size: 1.2rem; line-height: 2;">عندما أتت فاطمة إلى أبي بكر تطلب ميراثها، لم يستطع أبو بكر أن يجاملها مع علمِه بوجود نصّ في سنة رسول الله ﷺ يقول أن الأنبياء لا يورثون... فقال لها: "وإنّي أخشى إن تركت شيئًا من أمره أن أزيغ"</p>
+                            </div>
+                            
+                            <div style="margin: 1.5rem 0;">
+                                <span class="objective obj-taazeem">التعظيم</span>
+                            </div>
+
+                            <h4>الفوائد:</h4>
+                            <ul style="list-style-position: inside; margin: 1rem 0;">
+                                <li>تعظيم أبي بكر لأمر الرسول ﷺ</li>
+                                <li>عدم مجاملته لفاطمة</li>
+                                <li>خوفه من أن يزيغ (وليس فقط أن تكون عليه سيئة)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <h2>اختبار تفاعلي</h2>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="quizProgress" style="width: 0%"></div>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem;" id="quizStatus">السؤال 1 من 5</p>
+
+            <div class="quiz-container" id="quizContainer">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <button class="nav-btn" onclick="nextQuestion()" id="nextBtn" style="display: none;">السؤال التالي</button>
+                <button class="nav-btn" onclick="restartQuiz()" id="restartBtn" style="display: none;">إعادة الاختبار</button>
+            </div>
+
+            <div id="quizResults" style="display: none; text-align: center; padding: 2rem; background: white; border-radius: 12px;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">نتيجتك</h3>
+                <div style="font-size: 3rem; margin: 1rem 0;" id="scoreEmoji">🎯</div>
+                <p style="font-size: 1.5rem; margin: 1rem 0;" id="scoreText"></p>
+                <p style="color: #666;" id="scoreMessage"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Quiz Questions Data
+        const quizQuestions = [
+            {
+                question: "ما هو المقصد الأساسي للآية الكريمة: ﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُوا ٱللَّهَ وَأَطِيعُوا ٱلرَّسُولَ...﴾؟",
+                options: [
+                    "التعظيم",
+                    "التحكيم",
+                    "التسليم",
+                    "الاستغناء"
+                ],
+                correct: 1,
+                explanation: "الآية توجّه لمقصد التحكيم للوحي بشكل أساسي، وتشير إلى التقديم أيضًا لكن بدرجة أقل."
+            },
+            {
+                question: "ماذا يعني 'حبل الله' في الحديث الشريف؟",
+                options: [
+                    "الحكمة",
+                    "عهد الله",
+                    "النور",
+                    "الهداية"
+                ],
+                correct: 1,
+                explanation: "معنى (حبل الله): عهد الله."
+            },
+            {
+                question: "ما هي الآفة التي حذّر منها الحديث: 'لا أُلْفِيَنَّ أحدَكُمْ متكئًا على أريكتِهِ'؟",
+                options: [
+                    "الكسل",
+                    "ظهور منكري السنة",
+                    "التكبر",
+                    "البخل"
+                ],
+                correct: 1,
+                explanation: "في هذا الحديث نبوءة دقيقة بظهور منكري السنة، والاتكاء على الأريكة إشارة لأصحاب الرفاهية وعدم طلب العلم."
+            },
+            {
+                question: "أي آية تربط بين الإيمان وتحكيم الوحي وتعتبر أوضح آية في التسليم؟",
+                options: [
+                    "آية النساء 59",
+                    "آية النساء 65",
+                    "آية المائدة 44",
+                    "آية الأحزاب 36"
+                ],
+                correct: 1,
+                explanation: "آية النساء 65: ﴿فَلَا وَرَبِّكَ لَا يُؤْمِنُونَ حَتَّىٰ يُحَكِّمُوكَ...﴾ تعتبر أوضح آية في مقصد التسليم."
+            },
+            {
+                question: "ماذا قال أبو بكر cuando أتته فاطمة تطلب الميراث؟",
+                options: [
+                    "سأعطيك ما تطلبين",
+                    "وإنّي أخشى إن تركت شيئًا من أمره أن أزيغ",
+                    "هذا ليس حقي أو حقك",
+                    "اسألي غيري"
+                ],
+                correct: 1,
+                explanation: "قال لها: 'وإنّي أخشى إن تركت شيئًا من أمره أن أزيغ' - وهذا يظهر تعظيمه لأمر الرسول ﷺ."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active to clicked nav button
+            event.target.classList.add('active');
+            
+            // Initialize quiz if quiz section
+            if (sectionId === 'quiz' && document.getElementById('quizContainer').children.length === 0) {
+                loadQuestion();
+            }
+        }
+
+        // Toggle expandable sections
+        function toggleExpand(element) {
+            element.classList.toggle('expanded');
+        }
+
+        // Filter content
+        function filterContent(filter) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter verses
+            document.querySelectorAll('#verses-container .card').forEach(card => {
+                if (filter === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    const objectives = card.getAttribute('data-objectives');
+                    if (objectives && objectives.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+            
+            // Filter hadiths
+            document.querySelectorAll('#hadiths-container .card').forEach(card => {
+                if (filter === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    const objectives = card.getAttribute('data-objectives');
+                    if (objectives && objectives.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Quiz Functions
+        function loadQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            const container = document.getElementById('quizContainer');
+            
+            let html = `
+                <div class="question">
+                    <h4>السؤال ${currentQuestion + 1}: ${question.question}</h4>
+                    <div class="options">
+            `;
+            
+            question.options.forEach((option, index) => {
+                html += `
+                    <div class="option" onclick="selectOption(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            answered = false;
+            
+            // Update progress
+            updateProgress();
+            
+            // Hide next button
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            
+            answered = true;
+            const question = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            
+            // Mark selected option
+            options[index].classList.add(index === question.correct ? 'correct' : 'incorrect');
+            
+            // Show correct answer
+            if (index !== question.correct) {
+                options[question.correct].classList.add('correct');
+            } else {
+                score++;
+            }
+            
+            // Show feedback
+            feedback.className = 'feedback show ' + (index === question.correct ? 'correct' : 'incorrect');
+            feedback.innerHTML = `
+                <strong>${index === question.correct ? '✓ إجابة صحيحة!' : '✗ إجابة خاطئة'}</strong><br>
+                ${question.explanation}
+            `;
+            
+            // Show next button
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('quizStatus').style.display = 'none';
+            
+            const results = document.getElementById('quizResults');
+            results.style.display = 'block';
+            
+            const percentage = (score / quizQuestions.length) * 100;
+            const scoreText = document.getElementById('scoreText');
+            const scoreMessage = document.getElementById('scoreMessage');
+            const scoreEmoji = document.getElementById('scoreEmoji');
+            
+            scoreText.textContent = `${score} من ${quizQuestions.length} (${percentage.toFixed(0)}%)`;
+            
+            if (percentage >= 80) {
+                scoreEmoji.textContent = '🌟';
+                scoreMessage.textContent = 'ممتاز! لديك فهم عميق للمادة';
+            } else if (percentage >= 60) {
+                scoreEmoji.textContent = '👍';
+                scoreMessage.textContent = 'جيد! تحتاج مراجعة بعض النقاط';
+            } else {
+                scoreEmoji.textContent = '📚';
+                scoreMessage.textContent = 'تحتاج مراجعة المادة مرة أخرى';
+            }
+            
+            document.getElementById('restartBtn').style.display = 'inline-block';
+            
+            // Update progress to 100%
+            document.getElementById('quizProgress').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('quizContainer').style.display = 'block';
+            document.getElementById('quizResults').style.display = 'none';
+            document.getElementById('quizStatus').style.display = 'block';
+            document.getElementById('restartBtn').style.display = 'none';
+            
+            loadQuestion();
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / quizQuestions.length) * 100;
+            document.getElementById('quizProgress').style.width = progress + '%';
+            document.getElementById('quizStatus').textContent = `السؤال ${currentQuestion + 1} من ${quizQuestions.length}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scroll behavior
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
